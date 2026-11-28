@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Attendance App</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-brand">QR Attendance</div>
+      <ul class="nav-links">
+        <li><button id="nav-home">Home</button></li>
+        <li><button id="nav-attendance">Mark Attendance</button></li>
+        <li><button id="nav-students">Students</button></li>
+        <li><button id="nav-report">Attendance Report</button></li>
+        <li><button id="nav-subjects">Subjects</button></li>
+      </ul>
+    </nav>
+    <!-- Pages -->
+    <main>
+      <section id="page-home" class="page active">
+        <h1>Welcome to QR Attendance</h1>
+        <p>A modern, offline-ready attendance system using QR codes.</p>
+        <div class="home-actions">
+          <button id="goto-attendance">Mark Attendance</button>
+          <button id="goto-students">Manage Students</button>
+          <button id="goto-report">View Reports</button>
+          <button id="goto-subjects">Manage Subjects</button>
+        </div>
+      </section>
+      <section id="page-attendance" class="page">
+        <h2>Mark Attendance</h2>
+        <div id="attendance-controls">
+          <label for="attendance-subject">Subject:</label>
+          <select id="attendance-subject"></select>
+        </div>
+        <div id="qr-reader" class="qr-reader"></div>
+        <div id="attendance-status"></div>
+      </section>
+      <section id="page-students" class="page">
+        <h2>Student Management</h2>
+        <div id="student-form-container">
+          <form id="student-form">
+            <input type="hidden" id="student-id">
+            <input type="text" id="student-name" placeholder="Name" required>
+            <input type="text" id="student-roll" placeholder="Roll Number" required>
+            <button type="submit" id="student-save-btn">Add Student</button>
+            <button type="button" id="student-cancel-btn" style="display:none;">Cancel</button>
+          </form>
+        </div>
+        <table id="students-table">
+          <thead>
+            <tr><th>Name</th><th>Roll Number</th><th>QR</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="page-report" class="page">
+        <h2>Attendance Report</h2>
+        <div class="report-filters">
+          <label for="report-month">Month:</label>
+          <input type="month" id="report-month">
+          <label for="report-subject">Subject:</label>
+          <select id="report-subject"></select>
+          <label for="report-student">Student:</label>
+          <input type="text" id="report-student" placeholder="Name or Roll">
+          <button id="report-filter-btn">Filter</button>
+        </div>
+        <table id="report-table">
+          <thead>
+            <tr><th>Name</th><th>Roll Number</th><th>Subject</th><th>Date</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="page-subjects" class="page">
+        <h2>Subject Management</h2>
+        <form id="subject-form">
+          <input type="hidden" id="subject-id">
+          <input type="text" id="subject-name" placeholder="Subject Name" required>
+          <button type="submit" id="subject-save-btn">Add Subject</button>
+          <button type="button" id="subject-cancel-btn" style="display:none;">Cancel</button>
+        </form>
+        <table id="subjects-table">
+          <thead>
+            <tr><th>Subject</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script src="app.js"></script>
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="qr-modal" style="display:none;">
+    <div class="qr-modal-content">
+      <button id="qr-modal-close" class="qr-modal-close">&times;</button>
+      <h3 id="qr-modal-title"></h3>
+      <canvas id="qr-modal-canvas" width="256" height="256"></canvas>
+    </div>
+  </div>
+</body>
+</html> 
